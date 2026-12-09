@@ -535,3 +535,6 @@ em.circ .scrib path { stroke-width: 2; }
   .sp-art, .cat-seo { grid-template-columns: minmax(260px, 1fr) 2fr; column-gap: 6vw; align-items: start; }
   .sa-h, .cat-seo > div:first-child { position: sticky; top: calc(var(--topH) + 30px); }
 }
+
+/* tiêu đề mục: chữ nhấn neon (10/12/2026) */
+.sec-h em { font-style: normal; font-weight: 800; color: var(--neon); }
