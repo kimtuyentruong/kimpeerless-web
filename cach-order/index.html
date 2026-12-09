@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<!-- TỰ SINH bởi build.py: đừng sửa tay -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cách order hàng ở kimpeerLess: cọc 50%, nhận sau 10–14 ngày</title>
+<meta name="description" content="Cách order ở kimpeerLess: chọn món, cọc 50% qua mã QR, chờ 10–14 ngày, nhận hàng trả phần còn lại (COD). Khách quen đơn trên 3.000.000đ không cần cọc.">
+<link rel="canonical" href="https://kimpeerless.com/cach-order/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0A">
+<meta property="og:site_name" content="kimpeerLess">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cách order hàng ở kimpeerLess: cọc 50%, nhận sau 10–14 ngày">
+<meta property="og:description" content="Cách order ở kimpeerLess: chọn món, cọc 50% qua mã QR, chờ 10–14 ngày, nhận hàng trả phần còn lại (COD). Khách quen đơn trên 3.000.000đ không cần cọc.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimpeerless.com/cach-order/">
+<meta property="og:image" content="https://kimpeerless.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/kp.css?v=20261210f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hàng có sẵn không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Toàn bộ là hàng order chính hãng: shop đặt sau khi anh/chị cọc."}}, {"@type": "Question", "name": "Bao lâu nhận được hàng?", "acceptedAnswer": {"@type": "Answer", "text": "Khoảng 10–14 ngày kể từ khi cọc."}}, {"@type": "Question", "name": "Cọc và thanh toán thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Cọc 50% bằng chuyển khoản (có mã QR sau khi đặt). 50% còn lại trả khi nhận hàng (COD). Khách mua từ lần thứ 3, đơn hơn 3.000.000đ ship COD thì không cần cọc."}}, {"@type": "Question", "name": "Phí ship bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Shop báo phí ship khi xác nhận đơn qua Zalo."}}, {"@type": "Question", "name": "Món ghi \"Giá qua Zalo\" là sao?", "acceptedAnswer": {"@type": "Answer", "text": "Món đó giá thay đổi theo đợt nhập. Bấm \"Hỏi giá qua Zalo\", tin nhắn có sẵn tên món và link, shop báo giá ngay."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://kimpeerless.com/"}, {"@type": "ListItem", "position": 2, "name": "Cách order", "item": "https://kimpeerless.com/cach-order/"}]}</script>
+</head>
+<body class="pg-how">
+<a class="skip" href="#main">Tới nội dung</a>
+<div class="bar"><span>Hàng order chính&nbsp;hãng</span><span class="bar-d">·</span><span>Không có&nbsp;sẵn</span><span class="bar-d">·</span><span>Cọc&nbsp;50%, nhận sau <span class="nw">10–14 ngày</span></span></div>
+<header class="top" id="top">
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="menu-i" aria-hidden="true"></span><span class="menu-t">Menu</span></button>
+  <nav class="nav" aria-label="Chuyên mục"><a href="../tat-ca/">Tất cả</a><a href="../giay/">Giày</a><a href="../ao/">Áo</a><a href="../quan/">Quần</a><a href="../tui/">Túi</a><a href="../phu-kien/">Phụ kiện</a></nav>
+  <a class="logo" href="../" aria-label="kimpeerLess, trang chủ">kimpeer<i>Less</i></a>
+  <div class="top-r">
+    <a class="top-l" href="../cach-order/" aria-current="page">Cách order</a>
+    <button class="cart-btn" type="button" id="cartBtn" aria-label="Mở giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 13H6.2L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart-t">Giỏ</span><span class="cart-n" id="cartN">0</span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="../tat-ca/"><span>Tất cả</span><sup>30</sup></a><a href="../giay/"><span>Giày</span><sup>09</sup></a><a href="../ao/"><span>Áo</span><sup>08</sup></a><a href="../quan/"><span>Quần</span><sup>01</sup></a><a href="../tui/"><span>Túi</span><sup>10</sup></a><a href="../phu-kien/"><span>Phụ kiện</span><sup>02</sup></a>
+    <a class="menu-s" href="../cach-order/">Cách order</a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="lh short">
+    <div class="lh-txt">
+      <p class="lab"><a href="../">Trang chủ</a> / Mua hàng</p>
+      <h1 class="lh-h"><span class="ln"><span>Cách <em>order</em></span></span></h1>
+      <p class="lh-p rv">Hàng order, không phải hàng có sẵn. Bốn bước, không cần tài&nbsp;khoản.</p>
+    </div>
+  </section>
+  <ol class="steps">
+    <li class="rv"><span class="st-n">01</span><h2>Chọn món</h2><p>Chọn size, màu, số lượng rồi thêm vào giỏ. Món chưa có giá: bấm "Hỏi giá qua Zalo".</p></li>
+    <li class="rv"><span class="st-n">02</span><h2>Cọc&nbsp;50%</h2><p>Gửi đơn, quét mã QR chuyển khoản cọc. Nội dung chuyển khoản có sẵn mã đơn và số điện thoại.</p></li>
+    <li class="rv"><span class="st-n">03</span><h2>Chờ <span class="nw">10–14 ngày</span></h2><p>Shop đặt hàng chính hãng từ nước ngoài và báo tiến độ qua Zalo.</p></li>
+    <li class="rv"><span class="st-n">04</span><h2>Nhận&nbsp;hàng</h2><p>Trả 50% còn lại khi nhận hàng (COD).</p></li>
+  </ol>
+  <p class="perk rv"><span class="lab">Khách quen</span>Từ lần mua thứ 3, đơn hơn <span class="nw">3.000.000đ</span> ship COD không cần cọc. Shop kiểm tra theo số điện&nbsp;thoại.</p>
+  <section class="faq" id="hoi">
+    <h2 class="sec-h">Hỏi&nbsp;đáp</h2>
+    <details><summary>Hàng có sẵn không?</summary><p>Không. Toàn bộ là hàng order chính hãng: shop đặt sau khi anh/chị cọc.</p></details>
+    <details><summary>Bao lâu nhận được hàng?</summary><p>Khoảng <span class="nw">10–14 ngày</span> kể từ khi cọc.</p></details>
+    <details><summary>Cọc và thanh toán thế nào?</summary><p>Cọc 50% bằng chuyển khoản (có mã QR sau khi đặt). 50% còn lại trả khi nhận hàng (COD). Khách mua từ lần thứ 3, đơn hơn <span class="nw">3.000.000đ</span> ship COD thì không cần cọc.</p></details>
+    <details><summary>Phí ship bao nhiêu?</summary><p>Shop báo phí ship khi xác nhận đơn qua Zalo.</p></details>
+    <details><summary>Món ghi "Giá qua Zalo" là sao?</summary><p>Món đó giá thay đổi theo đợt nhập. Bấm "Hỏi giá qua Zalo", tin nhắn có sẵn tên món và link, shop báo giá ngay.</p></details>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-cta">
+    <div class="spin spin-f" aria-hidden="true"><svg class="spin-r" viewBox="0 0 200 200"><defs><path id="spinF" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs><text><textPath href="#spinF" textLength="474" lengthAdjust="spacing">RARE · WORTH THE WAIT · CHÍNH HÃNG · KIMPEERLESS · </textPath></text></svg><svg class="spin-s" viewBox="0 0 24 24"><path d="M12 1.5l2.2 7.3 7.3-2.2-5 5.4 5 5.4-7.3-2.2L12 22.5l-2.2-7.3-7.3 2.2 5-5.4-5-5.4 7.3 2.2z"/></svg></div>
+    <p class="lab">Thấy món ưng mà chưa có trên web?</p>
+    <p class="foot-h">Gửi ảnh, <em>shop&nbsp;order&nbsp;giúp.</em></p>
+    <div class="foot-b"><a class="btn js-zalo" href="#" target="_blank" rel="noopener">Nhắn Zalo 0901.432.113 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="https://www.instagram.com/kimpeerless/" target="_blank" rel="noopener">Instagram @kimpeerless</a></div>
+  </div>
+  <div class="foot-g">
+    <div class="foot-about"><p class="lab">kimpeerLess</p><p>Shop order thời trang streetwear, Y2K, punk ở TP.HCM: giày, áo, quần, túi, phụ kiện. Hàng không có sẵn, đặt theo yêu cầu: cọc 50%, nhận sau <span class="nw">10–14 ngày</span>, phần còn lại trả khi nhận (COD).</p></div>
+    <div><p class="lab">Chuyên mục</p><ul class="chips"><li><a href="../tat-ca/">Tất cả</a></li><li><a href="../giay/">Giày</a></li><li><a href="../ao/">Áo</a></li><li><a href="../quan/">Quần</a></li><li><a href="../tui/">Túi</a></li><li><a href="../phu-kien/">Phụ kiện</a></li></ul></div>
+    <div><p class="lab">Mua hàng</p><ul><li><a href="../cach-order/">Cách order</a></li><li><a href="../cach-order/#hoi">Hỏi đáp</a></li><li><a class="js-zalo" href="#" target="_blank" rel="noopener">Hỏi giá qua Zalo</a></li></ul></div>
+  </div>
+  <p class="foot-w" aria-hidden="true">KIMPEER<i>LESS</i></p>
+  <div class="foot-s"><span>© 2026 kimpeerLess · Order thời trang · TP.HCM</span><a href="#top" class="foot-top">Lên đầu trang ↑&#xFE0E;</a></div>
+</footer>
+<a class="zalo js-zalo" href="#" target="_blank" rel="noopener" aria-label="Chat Zalo với shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span>Zalo</span></a>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <div class="dr-head"><h3 id="drTitle">Giỏ hàng</h3><button class="dr-x" type="button" data-close aria-label="Đóng giỏ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="dr-body" id="drBody"></div>
+  </aside>
+</div>
+<script>window.KP_ROOT = '../';</script>
+<script src="../assets/js/config.js?v=20261210f"></script>
+<script src="../assets/js/data.js?v=20261210f"></script>
+<script src="../assets/js/kp.js?v=20261210f"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+/* kimpeerLess bản 2 — dùng chung mọi trang. Sản phẩm: window.KP_SP (assets/js/data.js, do build.py tạo).
+   Cấu hình shop: assets/js/config.js. */
+(function () {
+  'use strict';
+  var C = window.KP || {};
+  var R = window.KP_ROOT || '';
+  var P = window.KP_SP || [];
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var vnd = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var tie = function (s) { return esc(s).replace(/ (\S+)$/, '&nbsp;$1'); };
+  var zaloUrl = 'https://zalo.me/' + String(C.zalo || '').replace(/\D/g, '');
+  var COC = C.coc || 0.5;
+  var prod = function (id) { return P.filter(function (p) { return p.id === id; })[0]; };
+  var isLive = /^https?:$/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.host);
+
+  $$('.js-zalo').forEach(function (a) { a.href = zaloUrl; });
+
+  // link cũ dạng /#sp=<id> (bản 1) → trang riêng của món
+  var old = location.hash.match(/^#sp=(.+)$/);
+  if (old && prod(decodeURIComponent(old[1]))) location.replace(R + 'sp/' + encodeURIComponent(decodeURIComponent(old[1])) + '/');
+
+  /* ---------- header: viền khi cuộn, ẩn khi cuộn xuống ---------- */
+  var top = $('#top'), lastY = scrollY;
+  addEventListener('scroll', function () {
+    var y = scrollY, v = y - lastY;
+    top.classList.toggle('sc', y > 10);
+    var hide = y > 400 && v > 6 && !document.body.classList.contains('lock');
+    if (hide) { top.classList.add('hide'); document.body.classList.add('hd'); }
+    if (v < -6 || y < 400) { top.classList.remove('hide'); document.body.classList.remove('hd'); }
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------- menu (mobile/tablet) ---------- */
+  var menu = $('#menu'), mb = $('#menuBtn');
+  function setMenu(open) {
+    mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open; menu.classList.toggle('in', open);
+    document.body.classList.toggle('lock', open);
+    top.classList.remove('hide');
+  }
+  mb.onclick = function () { setMenu(menu.hidden); };
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+  /* ---------- reveal ---------- */
+  requestAnimationFrame(function () { document.body.classList.add('on-load'); });
+  var io = 'IntersectionObserver' in window && !RM ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  function watch(els) { els.forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); }); }
+  watch($$('.rv, .card, .g-i, .lh-vis'));
+
+  /* ---------- trang chủ: ảnh hero đổi dần ---------- */
+  var hs = $$('.hs'), cap = $('#heroCap');
+  if (hs.length > 1 && !RM) {
+    var hi = 0, ht = null, heroVisible = true;
+    var tick = function () {
+      if (!heroVisible || document.hidden) return;
+      hs[hi].classList.remove('on'); hi = (hi + 1) % hs.length; hs[hi].classList.add('on');
+      if (cap) cap.textContent = hs[hi].dataset.cap;
+    };
+    ht = setInterval(tick, 3600);
+    if (io) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; }).observe($('.hero-tile'));
+  }
+
+  /* ---------- trang chủ: vòng xoay, quỹ đạo, dải chữ chạy (tăng tốc khi cuộn, dừng khi ra khỏi màn hình) ---------- */
+  var spinAnims = [];
+  function loopAnim(el, kf, ms) { var a = el.animate(kf, { duration: ms, iterations: Infinity, easing: 'linear' }); spinAnims.push(a); return a; }
+  function pauseOff(el, getAnims) {
+    if (!el || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { getAnims().forEach(function (a) { if (es[0].isIntersecting) a.play(); else a.pause(); }); }).observe(el);
+  }
+  if (!RM && document.body.animate) {
+    $$('.spin-r').forEach(function (sr) { var sa = [loopAnim(sr, [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], 16000)]; pauseOff(sr.parentNode, function () { return sa; }); });
+    var dots = $$('.orb-dot');
+    if (dots.length) {
+      var da = dots.map(function (d, i) { return loopAnim(d, [{ transform: 'rotate(' + (i ? 140 : 0) + 'deg)' }, { transform: 'rotate(' + (i ? -220 : 360) + 'deg)' }], i ? 30000 : 22000); });
+      pauseOff($('.orbit'), function () { return da; });
+    }
+
+    var mq = $('.mq-t');
+    if (mq) {
+      var base = mq.innerHTML, mqW = 0, mqAnims = [];
+      var buildMq = function () {
+        if (innerWidth === mqW) return; // iPhone bắn resize khi cuộn: chỉ dựng lại khi chiều ngang đổi thật
+        mqW = innerWidth;
+        mqAnims.forEach(function (a) { a.cancel(); spinAnims.splice(spinAnims.indexOf(a), 1); });
+        mq.innerHTML = base;
+        var setW = mq.scrollWidth, copies = Math.max(2, Math.ceil(innerWidth * 2 / setW) + 1), h = '';
+        for (var i = 0; i < copies; i++) h += base;
+        mq.innerHTML = h;
+        mqAnims = $$('.mq-i', mq).map(function (it) { return loopAnim(it, [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + (-setW) + 'px,0,0)' }], setW * 14); });
+      };
+      buildMq();
+      addEventListener('resize', buildMq);
+      pauseOff($('.mq'), function () { return mqAnims; });
+    }
+
+    // cuộn nhanh thì vòng xoay + dải chữ chạy nhanh hơn, rồi chậm dần về bình thường
+    var boost = 1, bRaf = null, lastSY = scrollY;
+    var decay = function () {
+      boost += (1 - boost) * 0.06;
+      if (Math.abs(boost - 1) < 0.02) boost = 1;
+      spinAnims.forEach(function (a) { a.playbackRate = boost; });
+      bRaf = boost !== 1 ? requestAnimationFrame(decay) : null;
+    };
+    if (spinAnims.length) addEventListener('scroll', function () {
+      var v = Math.abs(scrollY - lastSY); lastSY = scrollY;
+      boost = Math.min(5, Math.max(boost, 1 + v / 18));
+      if (!bRaf) bRaf = requestAnimationFrame(decay);
+    }, { passive: true });
+  }
+
+  /* ---------- trang chủ: chuyên mục vòng xoay ---------- */
+  (function () {
+  var ring = $('#ring');
+  if (ring) {
+    var rls = $$('.rl', ring), rimgs = $$('.rc-img', ring), ris = $$('.ri'), rrot = $('.ring-rot', ring);
+    var n = rls.length, step = 360 / n, k = 0, rTimer = null, rVisible = false, rHold = 0;
+    var mod = function (a) { return ((a % n) + n) % n; };
+    var angles = rls.map(function (_, i) { return i * step; });
+    var drawRing = function () {
+      var act = mod(k);
+      rls.forEach(function (el, i) {
+        // góc liên tục để mỗi mục đi đường ngắn, không quay ngược cả vòng; mục đang chọn ở đỉnh
+        var t = (i - k) * step; t += Math.round((angles[i] - t) / 360) * 360; angles[i] = t;
+        el.style.setProperty('--a', t + 'deg');
+        el.classList.toggle('on', i === act);
+        if (i === act) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+      });
+      rimgs.forEach(function (im, i) { im.classList.toggle('on', i === act); });
+      ris.forEach(function (r, i) { r.classList.toggle('on', i === act); var b = $('.btn', r); if (b) b.tabIndex = i === act ? 0 : -1; });
+      if (rrot) rrot.style.transform = 'rotate(' + (-k * step) + 'deg)';
+    };
+    var go = function (d, user) { k += d; drawRing(); if (user) rHold = Date.now() + 9000; };
+    $('#ringP').onclick = function () { go(-1, true); };
+    $('#ringN').onclick = function () { go(1, true); };
+    rls.forEach(function (el, i) {
+      el.addEventListener('click', function (ev) {
+        var act = mod(k); if (i === act) return; // mục đang chọn: mở trang chuyên mục
+        ev.preventDefault();
+        var d = i - act; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        go(d, true);
+      });
+    });
+    ring.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); go(1, true); rls[mod(k)].focus(); }
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); go(-1, true); rls[mod(k)].focus(); }
+    });
+    var tx = null, ty = null;
+    ring.addEventListener('touchstart', function (ev) { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
+    ring.addEventListener('touchend', function (ev) {
+      if (tx === null) return;
+      var dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty; tx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1, true);
+    }, { passive: true });
+    ring.addEventListener('mouseenter', function () { rHold = Date.now() + 60000; });
+    ring.addEventListener('mouseleave', function () { rHold = Date.now() + 2500; });
+    drawRing();
+    if (!RM) {
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { rVisible = es[0].isIntersecting; }, { threshold: .35 }).observe(ring);
+      rTimer = setInterval(function () { if (rVisible && !document.hidden && Date.now() > rHold) go(1); }, 3400);
+    }
+  }
+  })();
+
+  /* ---------- trang chủ: ảnh chuyên mục bám theo chuột ---------- */
+  var fol = $('#follow');
+  if (fol && FINE && !RM) {
+    var fx = 0, fy = 0, tx = 0, ty = 0, raf = null;
+    var loop = function () { fx += (tx - fx) * 0.16; fy += (ty - fy) * 0.16; fol.style.transform = 'translate3d(' + (fx + 28) + 'px,' + (fy - 150) + 'px,0) rotate(' + Math.max(-6, Math.min(6, (tx - fx) * 0.05)) + 'deg)'; raf = Math.abs(tx - fx) + Math.abs(ty - fy) > 0.5 ? requestAnimationFrame(loop) : null; };
+    $$('.ci').forEach(function (row) {
+      row.addEventListener('mouseenter', function (e) { fol.src = row.dataset.img; fx = tx = e.clientX; fy = ty = e.clientY; fol.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); });
+      row.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      row.addEventListener('mouseleave', function () { fol.classList.remove('on'); });
+    });
+    addEventListener('scroll', function () { fol.classList.remove('on'); }, { passive: true });
+  }
+
+  /* ---------- rail: nút trước/sau ---------- */
+  $$('.rn[data-d]').forEach(function (b) {
+    b.onclick = function () { var r = $('#rail'); r.scrollBy({ left: +b.dataset.d * r.clientWidth * 0.8, behavior: RM ? 'auto' : 'smooth' }); };
+  });
+
+  /* ---------- trang chuyên mục: sắp xếp ---------- */
+  var sortSel = $('#sort'), grid = $('#grid');
+  if (sortSel && grid) {
+    sortSel.onchange = function () {
+      var v = sortSel.value, cards = $$('.card', grid);
+      cards.sort(function (a, b) {
+        var ga = +a.dataset.gia, gb = +b.dataset.gia;
+        if (v === 'n') return a.dataset.n.localeCompare(b.dataset.n);
+        if (!ga !== !gb) return ga ? -1 : 1; // món chưa có giá xuống cuối
+        return v === 'up' ? ga - gb : gb - ga;
+      });
+      cards.forEach(function (c, i) { c.classList.toggle('big', v === 'n' && i === 0); c.classList.add('in'); grid.appendChild(c); });
+    };
+  }
+
+  /* ---------- giỏ ---------- */
+  var KEY = 'kp-gio', cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
+  cart = cart.filter(function (l) { return l && prod(l.id); });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  function lines() { return cart.map(function (l) { var p = prod(l.id); return p && p.gia > 0 ? { l: l, p: p } : null; }).filter(Boolean); }
+  function addToCart(p, size, mau, q) {
+    var k = p.id + '|' + size + '|' + mau, ex = cart.filter(function (l) { return l.k === k; })[0];
+    if (ex) ex.q = Math.min(20, ex.q + q); else cart.push({ k: k, id: p.id, size: size, mau: mau, q: q });
+    save(); renderCart();
+    var n = $('#cartN'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+  }
+  var quen = false; // khách tự xác nhận mua từ lần thứ C.mienCocLan trở đi
+  function totals() {
+    var ls = lines(), sl = 0, sub = 0;
+    ls.forEach(function (x) { sl += x.l.q; sub += x.p.gia * x.l.q; });
+    var duMien = C.mienCocTren > 0 && sub > C.mienCocTren, mien = duMien && quen;
+    return { ls: ls, sl: sl, sub: sub, duMien: duMien, mien: mien, coc: mien ? 0 : Math.round(sub * COC / 1000) * 1000, free: C.freeshipTu > 0 && sl >= C.freeshipTu };
+  }
+  function renderCart() {
+    var t = totals(); $('#cartN').textContent = t.sl;
+    if (drawer.classList.contains('open') && step === 'cart') drawCart();
+  }
+
+  var drawer = $('#drawer'), body = $('#drBody'), step = 'cart', lastFocus = null;
+  function openDrawer(s) {
+    lastFocus = document.activeElement;
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
+    show(s || 'cart');
+    setTimeout(function () { var x = $('.dr-x', drawer); x && x.focus(); }, 60);
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock');
+    if (step === 'done') step = 'cart';
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  }
+  $('#cartBtn').onclick = function () { if (!menu.hidden) setMenu(false); openDrawer(step === 'done' ? 'done' : 'cart'); };
+  drawer.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeDrawer(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
+
+  function show(s) { step = s; $('#drTitle').textContent = { cart: 'Giỏ hàng', form: 'Đặt hàng', done: 'Đã nhận đơn' }[s]; ({ cart: drawCart, form: drawForm, done: drawDone })[s](); body.scrollTop = 0; }
+
+  function sumHTML(t) {
+    return '<dl class="sum"><div><dt>Tạm tính (' + t.sl + ' món)</dt><dd>' + vnd(t.sub) + '</dd></div>' +
+      '<div><dt>Phí ship</dt><dd>' + (t.free ? 'Freeship' : 'Báo khi xác nhận') + '</dd></div>' +
+      (t.mien ? '<div class="big"><dt>Cọc</dt><dd>Không cần cọc</dd></div>' :
+      '<div class="big"><dt>Cọc ' + Math.round(COC * 100) + '% bây giờ</dt><dd>' + vnd(t.coc) + '</dd></div>') +
+      '<div><dt>' + (t.mien ? 'Trả khi nhận (COD)' : 'Còn lại trả khi nhận (COD)') + '</dt><dd>' + vnd(t.sub - t.coc) + '</dd></div></dl>';
+  }
+  function drawCart() {
+    var t = totals();
+    if (!t.ls.length) {
+      body.innerHTML = '<div class="empty-cart"><b>Trống</b>Chưa có món nào trong giỏ.<br><br><a class="btn btn-line" href="' + R + 'tat-ca/">Xem hàng</a></div>';
+      return;
+    }
+    body.innerHTML = t.ls.map(function (x) {
+      return '<div class="line" data-k="' + esc(x.l.k) + '"><img src="' + R + esc(x.p.anh && x.p.anh[0]) + '" alt="">' +
+        '<div><div class="line-n">' + tie(x.p.ten) + '</div><div class="line-v">' + esc(x.l.size) + ' · ' + esc(x.l.mau) + '</div>' +
+        '<div class="line-q"><button type="button" data-q="-1" aria-label="Bớt 1">−</button><span>' + x.l.q + '</span><button type="button" data-q="1" aria-label="Thêm 1">+</button></div>' +
+        '<button class="line-rm" type="button" data-rm>Bỏ</button></div>' +
+        '<div class="line-p">' + vnd(x.p.gia * x.l.q) + '</div></div>';
+    }).join('') + sumHTML(t) +
+      '<p class="note">Hàng order, không phải hàng có sẵn. Nhận sau ' + '<span class="nw">' + esc(C.giaoHang || '10–14 ngày') + '</span>' + ' kể từ khi cọc.</p>' +
+      '<button class="btn wide" type="button" id="toForm">Đặt hàng</button>';
+    $('#toForm').onclick = function () { show('form'); };
+  }
+  body.addEventListener('click', function (e) {
+    var ln = e.target.closest('.line'); if (!ln) return;
+    var l = cart.filter(function (x) { return x.k === ln.dataset.k; })[0]; if (!l) return;
+    if (e.target.closest('[data-rm]')) cart = cart.filter(function (x) { return x !== l; });
+    var q = e.target.closest('[data-q]');
+    if (q) { l.q += +q.dataset.q; if (l.q < 1) cart = cart.filter(function (x) { return x !== l; }); if (l.q > 20) l.q = 20; }
+    save(); renderCart(); drawCart();
+  });
+
+  var draft = {};
+  try { draft = JSON.parse(localStorage.getItem('kp-khach')) || {}; } catch (e) {}
+  function drawForm() {
+    var t = totals();
+    if (!t.ls.length) return show('cart');
+    body.innerHTML = '<form class="f" id="of" novalidate>' +
+      '<label>Họ tên<input name="ten" autocomplete="name" required maxlength="80" value="' + esc(draft.ten) + '"><span class="msg"></span></label>' +
+      '<label>Số điện thoại (Zalo)<input name="sdt" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" value="' + esc(draft.sdt) + '"><span class="msg"></span></label>' +
+      '<label>Địa chỉ nhận hàng<textarea name="dc" autocomplete="street-address" required maxlength="300" rows="2">' + esc(draft.dc) + '</textarea><span class="msg"></span></label>' +
+      '<label>Ghi chú (không bắt buộc)<input name="gc" maxlength="300"></label>' +
+      '<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div id="osum">' + sumHTML(t) + '</div>' +
+      (t.duMien ? '<label class="ck"><input type="checkbox" name="quen"' + (quen ? ' checked' : '') + '><span>Tôi đã mua ở shop từ ' + (C.mienCocLan - 1) + ' lần trở lên: đơn hơn ' + vnd(C.mienCocTren) + ' ship COD <b>không cần cọc</b> (shop kiểm tra theo số điện thoại).</span></label>' : '') +
+      '<label class="ck"><input type="checkbox" name="ok1"><span>Tôi hiểu đây là <b>hàng order, không có sẵn</b>: shop đặt hàng sau khi xác nhận đơn' + (t.duMien ? '' : ' và nhận cọc ' + Math.round(COC * 100) + '%') + ', nhận sau ' + '<span class="nw">' + esc(C.giaoHang || '10–14 ngày') + '</span>' + '.</span></label>' +
+      '<label class="ck"><input type="checkbox" name="ok2"><span>Đồng ý cho shop dùng tên, số điện thoại, địa chỉ để xử lý và giao đơn này.</span></label>' +
+      '<p class="status" id="ost" role="status"></p>' +
+      '<button class="btn wide" type="submit" id="osb">Gửi đơn</button>' +
+      '<button class="back" type="button" id="oback">← Quay lại giỏ</button></form>';
+    $('#oback').onclick = function () { show('cart'); };
+    $('#of').addEventListener('submit', submit);
+    $('#of').addEventListener('change', function (e) { if (e.target.name === 'quen') { quen = e.target.checked; $('#osum').innerHTML = sumHTML(totals()); } });
+    $('#of').addEventListener('input', function (e) { var lb = e.target.closest('label'); if (lb) { lb.classList.remove('err'); var m = $('.msg', lb); if (m) m.textContent = ''; } });
+  }
+
+  var lastOrder = null;
+  function code() { var d = new Date(); return 'KP' + String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+  function orderText(o) {
+    return 'ĐƠN ORDER ' + o.ma + '\n' + o.items + '\nTạm tính: ' + vnd(o.sub) + (o.mien ? '\nKHÁCH QUEN (mua từ lần thứ ' + C.mienCocLan + '): không cọc, shop kiểm tra SĐT' : '\nCọc ' + Math.round(COC * 100) + '%: ' + vnd(o.coc)) + '\nCòn lại (COD): ' + vnd(o.sub - o.coc) +
+      '\n---\nTên: ' + o.ten + '\nSĐT: ' + o.sdt + '\nĐịa chỉ: ' + o.dc + (o.gc ? '\nGhi chú: ' + o.gc : '');
+  }
+  function submit(e) {
+    e.preventDefault();
+    var f = e.target, ok = true, first = null;
+    var bad = function (name, msg) { var el = f.elements[name], lb = el.closest('label'); lb.classList.add('err'); var m = $('.msg', lb); if (m) m.textContent = msg; ok = false; first = first || el; };
+    var v = function (n) { return String(f.elements[n].value || '').trim(); };
+    if (v('ten').length < 2) bad('ten', 'Nhập họ tên.');
+    if (v('sdt').replace(/\D/g, '').length < 9) bad('sdt', 'Số điện thoại chưa đúng.');
+    if (v('dc').length < 8) bad('dc', 'Nhập địa chỉ đủ số nhà, phường, tỉnh/thành.');
+    ['ok1', 'ok2'].forEach(function (n) { if (!f.elements[n].checked) { f.elements[n].closest('label').classList.add('err'); ok = false; first = first || f.elements[n]; } });
+    if (!ok) { $('#ost').className = 'status no'; $('#ost').textContent = 'Kiểm tra lại các ô màu đỏ.'; first && first.focus(); return; }
+    draft = { ten: v('ten'), sdt: v('sdt'), dc: v('dc') };
+    try { localStorage.setItem('kp-khach', JSON.stringify(draft)); } catch (x) {}
+    var t = totals();
+    var o = { ma: code(), ten: v('ten'), sdt: v('sdt'), dc: v('dc'), gc: v('gc'), sub: t.sub, coc: t.coc, mien: t.mien, sl: t.sl,
+      items: t.ls.map(function (x) { return '• ' + x.p.ten + ' | ' + x.l.size + ' | ' + x.l.mau + ' | x' + x.l.q + ' | ' + vnd(x.p.gia * x.l.q); }).join('\n') };
+    var btn = $('#osb'); btn.disabled = true; btn.textContent = 'Đang gửi…';
+    var finish = function (sent) { o.sent = sent; lastOrder = o; cart = []; save(); renderCart(); show('done'); };
+    if (!C.orderUrl) return finish(false);
+    var data = new URLSearchParams({ ma: o.ma, ten: o.ten, sdt: o.sdt, dc: o.dc, gc: o.gc, sp: o.items, tong: o.sub, coc: o.coc, quen: o.mien ? '1' : '', sl: o.sl, web: f.elements.web.value, trang: location.href });
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctl && ctl.abort(); }, 20000);
+    fetch(C.orderUrl, { method: 'POST', body: data, signal: ctl && ctl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(to); finish(!!(j && j.ok)); })
+      .catch(function () { clearTimeout(to); finish(false); });
+  }
+
+  function drawDone() {
+    var o = lastOrder;
+    if (!o) return show('cart');
+    var memo = (o.ma + ' ' + o.sdt.replace(/\D/g, '')).slice(0, 25);
+    body.innerHTML = '<div class="done"><h4>Cảm ơn anh/chị.</h4><p class="code">Mã đơn: ' + esc(o.ma) + '</p>' +
+      '<p class="status ' + (o.sent ? 'ok' : C.orderUrl ? 'no' : '') + '">' + (o.sent ? 'Đơn đã gửi về shop. Shop nhắn Zalo xác nhận và báo phí ship.' : C.orderUrl ? 'Đơn chưa tự gửi được: bấm "Gửi đơn qua Zalo" bên dưới để shop nhận đơn.' : 'Bấm "Gửi đơn qua Zalo" để shop nhận đơn, xác nhận và báo phí ship.') + '</p>' +
+      (o.mien ? '<p class="status">Đơn khách quen: <b>không cần cọc</b>. Shop kiểm tra số điện thoại; nếu chưa đủ ' + C.mienCocLan + ' lần mua, shop gửi mã QR cọc qua Zalo.</p>' :
+      '<div class="qr" id="qrBox"><p class="opt-l">Chuyển cọc ' + Math.round(COC * 100) + '% · <span class="amt">' + vnd(o.coc) + '</span></p></div>') +
+      '<div class="stack"><button class="btn wide" type="button" id="toZalo">Gửi đơn qua Zalo</button>' +
+      '<p class="status">Bấm là đơn được sao chép, mở Zalo shop rồi dán vào khung chat' + (o.mien ? '.' : ', kèm ảnh chuyển khoản cọc.') + '</p>' +
+      '<button class="btn btn-line wide" type="button" data-close>Xem tiếp hàng</button></div></div>';
+    if (!o.mien) drawQR($('#qrBox'), o.coc, memo);
+    $('#toZalo').onclick = function () { copy(orderText(o)); window.open(zaloUrl, '_blank', 'noopener'); };
+  }
+
+  function copy(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () { legacy(t); });
+    legacy(t);
+  }
+  function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cp'); if (!b) return;
+    copy(b.dataset.cp); var o = b.textContent; b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = o; }, 1400);
+  });
+
+  /* ---------- trang sản phẩm ---------- */
+  var buy = $('#buy');
+  if (buy) {
+    var cur = prod(buy.dataset.id), qty = 1;
+    var picked = function (k) { var b = $('.opt[data-k="' + k + '"] .o[aria-pressed="true"]', buy); return b ? b.dataset.v : ''; };
+    var err = $('#bErr');
+    buy.addEventListener('click', function (e) {
+      var o = e.target.closest('.o'); if (!o) return;
+      $$('.o', o.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
+      o.closest('.opt').classList.remove('bad'); err.textContent = '';
+    });
+    if ($('#qMinus')) {
+      $('#qMinus').onclick = function () { qty = Math.max(1, qty - 1); $('#qN').textContent = qty; };
+      $('#qPlus').onclick = function () { qty = Math.min(20, qty + 1); $('#qN').textContent = qty; };
+    }
+    $('#bAdd').onclick = function () {
+      var size = picked('size'), mau = picked('mau');
+      if (!cur || !(cur.gia > 0)) {
+        // món chưa có giá: chép câu hỏi kèm link món rồi mở Zalo; size/màu không bắt buộc
+        copy('Shop ơi, cho mình hỏi giá: ' + (cur ? cur.ten : document.title) + (size ? ' | ' + size : '') + (mau ? ' | ' + mau : '') +
+          (cur && cur.ig ? '\n' + cur.ig : '') + (isLive ? '\n' + location.href.split('#')[0] : ''));
+        err.className = 'b-err ok'; err.textContent = 'Đã chép câu hỏi + link món: dán vào khung chat Zalo của shop nhé.';
+        window.open(zaloUrl, '_blank', 'noopener');
+        return;
+      }
+      var miss = [];
+      if (!size) { miss.push($('.opt[data-k="size"] .opt-l', buy).textContent.toLowerCase()); $('.opt[data-k="size"]', buy).classList.add('bad'); }
+      if (!mau) { miss.push('màu'); $('.opt[data-k="mau"]', buy).classList.add('bad'); }
+      if (miss.length) { err.className = 'b-err'; err.textContent = 'Chọn ' + miss.join(' và ') + ' trước nhé.'; return; }
+      addToCart(cur, size, mau, qty);
+      err.className = 'b-err ok'; err.textContent = 'Đã thêm vào giỏ.';
+      openDrawer('cart');
+    };
+  }
+
+  /* ---------- VietQR (EMVCo/NAPAS) cho tiền cọc ---------- */
+  function tlv(id, v) { v = String(v); return id + (v.length < 10 ? '0' : '') + v.length + v; }
+  function crc(s) { var c = 0xFFFF; for (var i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (var k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return ('000' + c.toString(16).toUpperCase()).slice(-4); }
+  function memoClean(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 25); }
+  function payload(B, amount, memo) {
+    var s = tlv('00', '01') + tlv('01', '12') + tlv('38', tlv('00', 'A000000727') + tlv('01', tlv('00', B.bin) + tlv('01', B.acc)) + tlv('02', 'QRIBFTTA')) +
+      tlv('53', '704') + tlv('54', String(Math.round(amount))) + tlv('58', 'VN') + (memo ? tlv('62', tlv('08', memo)) : '') + '6304';
+    return s + crc(s);
+  }
+  function drawQR(box, amount, memo) {
+    var B = C.bank;
+    if (!B || !B.acc) { box.insertAdjacentHTML('beforeend', '<p class="status">Shop gửi số tài khoản nhận cọc qua Zalo.</p>'); return; }
+    memo = memoClean(memo);
+    box.insertAdjacentHTML('beforeend', '<div class="qr-img" id="qrImg" aria-label="Mã QR chuyển khoản cọc"></div><dl>' +
+      '<div><dt>Ngân hàng</dt><dd>' + esc(B.bank) + '</dd></div>' +
+      '<div><dt>Số tài khoản</dt><dd>' + esc(B.acc) + '<button type="button" class="cp" data-cp="' + esc(B.acc) + '">Sao chép</button></dd></div>' +
+      '<div><dt>Chủ tài khoản</dt><dd>' + esc(B.name) + '</dd></div>' +
+      '<div><dt>Số tiền</dt><dd>' + vnd(amount) + '</dd></div>' +
+      '<div><dt>Nội dung</dt><dd>' + esc(memo) + '<button type="button" class="cp" data-cp="' + esc(memo) + '">Sao chép</button></dd></div></dl>');
+    var go = function () {
+      var q = window.qrcode(0, 'M'); q.addData(payload(B, amount, memo)); q.make();
+      $('#qrImg').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    };
+    if (window.qrcode) return go();
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+    s.onload = go; s.onerror = function () { $('#qrImg').outerHTML = '<p class="status">Không tải được mã QR, dùng số tài khoản bên dưới.</p>'; };
+    document.head.appendChild(s);
+  }
+
+  renderCart();
+})();
