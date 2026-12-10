@@ -2,7 +2,7 @@
 window.KP = {
   zalo: '0901432113',                       // số Zalo nhận tin (nút nổi + gửi đơn qua Zalo)
   instagram: 'https://www.instagram.com/kimpeerless/',
-  // Link Google Apps Script nhận đơn (ghi Google Sheet + email). Để trống: đơn chỉ gửi được qua Zalo.
+  // Nơi nhận đơn: trên máy chủ có admin là 'api/don-hang.php' (tự nối đường dẫn gốc). Để trống: đơn chỉ gửi được qua Zalo.
   orderUrl: '',
   coc: 0.5,                                 // tỉ lệ cọc bắt buộc (50%)
   // Khách quen: mua từ lần thứ 3 trở đi + đơn hơn 3.000.000đ (ship COD) thì không cần cọc. Shop kiểm tra theo SĐT.

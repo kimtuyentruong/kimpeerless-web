@@ -400,7 +400,8 @@
     var btn = $('#osb'); btn.disabled = true; btn.textContent = 'Đang gửi…';
     var finish = function (sent) { o.sent = sent; lastOrder = o; cart = []; save(); renderCart(); show('done'); };
     if (!C.orderUrl) return finish(false);
-    var data = new URLSearchParams({ ma: o.ma, ten: o.ten, sdt: o.sdt, dc: o.dc, gc: o.gc, sp: o.items, tong: o.sub, coc: o.coc, quen: o.mien ? '1' : '', sl: o.sl, web: f.elements.web.value, trang: location.href });
+    var data = new URLSearchParams({ ma: o.ma, ten: o.ten, sdt: o.sdt, dc: o.dc, gc: o.gc, sp: o.items, tong: o.sub, coc: o.coc, quen: o.mien ? '1' : '', sl: o.sl, web: f.elements.web.value, trang: location.href,
+      ds: JSON.stringify(t.ls.map(function (x) { return { id: x.p.id, size: x.l.size, mau: x.l.mau, q: x.l.q }; })) });
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctl && ctl.abort(); }, 20000);
     fetch(C.orderUrl, { method: 'POST', body: data, signal: ctl && ctl.signal })
       .then(function (r) { return r.json(); })
