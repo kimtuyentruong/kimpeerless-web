@@ -577,3 +577,42 @@ a.sl-c:hover { border-color: var(--neon); }
 /* 10/12/2026: trang món — ẩn Zalo nổi khi nút Thêm vào giỏ đang hiện (món nhiều màu đẩy nút xuống sát đáy, bị Zalo che) */
 .zalo { transition: opacity .3s, visibility .3s; }
 .zalo.zalo-an { opacity: 0; visibility: hidden; }
+
+/* ---------- Kệ trưng bày "Mới lên kệ" (10/12/2026): tường ốp thanh tối, đèn rọi, kệ kim loại có dải LED neon, thẻ giá treo.
+   Cuộn ngang gốc (overflow-x + scroll-snap) cho máy cảm ứng; không animation box-shadow/blur. ---------- */
+.ke { --kh: clamp(230px, 30vw, 360px); display: grid; grid-auto-flow: column; grid-auto-columns: 64%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad) 8px; scrollbar-width: none; overscroll-behavior-x: contain;
+  background: repeating-linear-gradient(90deg, #121210 0 34px, #0E0E0C 34px 36px) local, #0E0E0C; border-block: 1px solid var(--line); }
+.ke::-webkit-scrollbar { display: none; }
+.ke-o { position: relative; isolation: isolate; scroll-snap-align: start; display: grid; grid-template-rows: 46px var(--kh) 20px auto; justify-items: center; padding: 0 10px 30px; text-decoration: none; color: var(--ink); }
+.ke-o > * { grid-column: 1; }
+/* đèn rọi từ trần */
+.ke-den { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(46px + var(--kh) + 10px); background: radial-gradient(60% 90% at 50% 0%, rgba(236, 232, 224, .16), rgba(236, 232, 224, .05) 45%, transparent 75%); opacity: .75; transition: opacity .4s var(--ease); }
+.ke-den::before { content: ""; position: absolute; top: 0; left: 50%; width: 42px; height: 7px; margin-left: -21px; border-radius: 0 0 8px 8px; background: #2A2924; box-shadow: 0 3px 10px rgba(236, 232, 224, .35); }
+.ke-sp { grid-row: 2; align-self: end; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; transition: transform .5s var(--ease); }
+.ke-sp img { max-width: 88%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .55)); }
+.ke-new { position: absolute; top: 58px; left: 14px; z-index: 2; padding: 4px 8px; background: var(--neon); color: #0B0B0A; font: 700 10px/1 var(--fb); letter-spacing: .14em; }
+/* bóng đổ dưới chân món, ngay mặt kệ */
+.ke-bong { grid-row: 2; align-self: end; width: 70%; height: 14px; margin-bottom: -7px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent); z-index: -1; }
+/* tấm kệ: mặt trên kim loại + cạnh trước có LED neon; các ô nối liền thành một kệ dài */
+.ke-van { grid-row: 3; position: relative; width: calc(100% + 22px); height: 20px; background: linear-gradient(#3A3934, #1E1D1A 45%, #121210); border-bottom: 2px solid var(--neon); box-shadow: 0 6px 18px -4px rgba(200, 255, 46, .45), 0 14px 22px rgba(0, 0, 0, .6); }
+.ke-van::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: rgba(236, 232, 224, .22); }
+/* thẻ giá treo dưới kệ */
+.ke-tag { grid-row: 4; position: relative; display: grid; gap: 3px; width: min(100%, 230px); margin-top: 16px; padding: 12px 14px 12px; background: var(--ink); color: #0B0B0A; transform: rotate(-1.5deg); transform-origin: 50% -16px; transition: transform .5s var(--ease); }
+.ke-tag::before { content: ""; position: absolute; top: -16px; left: 50%; width: 1px; height: 16px; background: rgba(236, 232, 224, .5); }
+.ke-tag::after { content: ""; position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #0E0E0C; }
+.ke-tag i { font: 600 10px/1 var(--fb); font-style: normal; letter-spacing: .14em; opacity: .55; margin-top: 4px; }
+.ke-tag b { font: 800 17px/1.1 var(--fs); font-stretch: 75%; text-transform: uppercase; overflow-wrap: anywhere; }
+.ke-tag em { font: 700 14px/1.2 var(--fb); font-style: normal; }
+.ke-van::after { content: ""; position: absolute; left: 8px; top: 22px; width: 5px; height: 26px; background: linear-gradient(#3A3934, #0E0E0C); }
+.ke-o:nth-child(even) .ke-tag { transform: rotate(1.2deg); }
+.ke-more .ke-mt { grid-row: 2; align-self: center; display: grid; justify-items: start; gap: 14px; font: 800 26px/1.05 var(--fs); font-stretch: 75%; text-transform: uppercase; }
+.ke-more .ke-mt svg { width: 30px; height: 30px; color: var(--neon); }
+@media (hover: hover) {
+  .ke-o:hover .ke-sp { transform: translateY(-8px); }
+  .ke-o:hover .ke-den { opacity: 1; }
+  .ke-o:hover .ke-tag { transform: rotate(0deg); }
+}
+.ke-o:focus-visible { outline: 2px solid var(--neon); outline-offset: -4px; }
+@media (min-width: 640px) { .ke { grid-auto-columns: 38%; } }
+@media (min-width: 1024px) { .ke { grid-auto-columns: calc((100% - 2 * var(--pad)) / 4.3); } }
+@media (prefers-reduced-motion: reduce) { .ke-sp, .ke-tag, .ke-den { transition: none; } }
