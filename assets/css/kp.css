@@ -573,3 +573,7 @@ a.sl-c:hover { border-color: var(--neon); }
 .hst .hs.on, .hst .hs.out { visibility: visible; }
 .hst .hs img { height: 92%; transform: none; transition: none; transform-origin: 50% 100%; }
 @media (min-width: 1024px) { .hst .hs { padding: 2% 4%; } }
+
+/* 10/12/2026: trang món — ẩn Zalo nổi khi nút Thêm vào giỏ đang hiện (món nhiều màu đẩy nút xuống sát đáy, bị Zalo che) */
+.zalo { transition: opacity .3s, visibility .3s; }
+.zalo.zalo-an { opacity: 0; visibility: hidden; }

@@ -242,6 +242,21 @@
     addEventListener('scroll', function () { fol.classList.remove('on'); }, { passive: true });
   }
 
+  /* ---------- trang món: tạm ẩn Zalo nổi khi nút Thêm vào giỏ chạm vào nó (10/12/2026) ---------- */
+  (function () {
+    var z = $('.zalo'), b = $('#bAdd');
+    if (!z || !b) return;
+    var raf = null;
+    var chk = function () {
+      raf = null;
+      var a = b.getBoundingClientRect(), zr = z.getBoundingClientRect();
+      var hit = a.bottom > zr.top - 12 && a.top < innerHeight && a.right > zr.left - 12;
+      z.classList.toggle('zalo-an', hit);
+    };
+    var req = function () { if (!raf) raf = requestAnimationFrame(chk); };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); chk();
+  })();
+
   /* ---------- rail: nút trước/sau ---------- */
   $$('.rn[data-d]').forEach(function (b) {
     b.onclick = function () { var r = $('#rail'); r.scrollBy({ left: +b.dataset.d * r.clientWidth * 0.8, behavior: RM ? 'auto' : 'smooth' }); };
