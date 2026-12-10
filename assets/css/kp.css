@@ -339,7 +339,7 @@ body.lock .zalo { display: none; }
   .nav { grid-column: 1; display: flex; gap: 22px; }
   .hero { grid-template-columns: 1.25fr 1fr; align-items: end; column-gap: 5vw; min-height: calc(100svh - var(--barH) - var(--topH)); }
   .hero-h { font-size: clamp(90px, 9.4vw, 160px); }
-  .hero-tile { aspect-ratio: auto; height: min(68svh, 640px); }
+  .hero-tile { aspect-ratio: auto; height: min(70svh, 660px); }
   .rail { grid-auto-columns: calc((100% - 2 * var(--pad) - 54px) / 4); }
   .rail-nav { display: flex; }
   .grid { grid-template-columns: repeat(4, 1fr); gap: 54px 20px; }
@@ -540,7 +540,7 @@ a.sl-c:hover { border-color: var(--neon); }
 
 /* ================= Bài viết SEO: trang món + chuyên mục (10/12/2026) ================= */
 .sp-art, .cat-seo { display: grid; gap: 24px; padding: clamp(50px, 7vw, 100px) var(--pad); border-top: 1px solid var(--line); }
-.cs-h { margin: 10px 0 0; font: 800 clamp(32px, 4.6vw, 64px)/1 var(--fs); font-stretch: 75%; letter-spacing: -.03em; text-transform: uppercase; }
+.cs-h { margin: 10px 0 0; overflow-wrap: anywhere; font: 800 clamp(32px, 4.2vw, 60px)/1 var(--fs); font-stretch: 75%; letter-spacing: -.03em; text-transform: uppercase; }
 .cs-b { max-width: 44em; }
 .cs-b p { margin: 0 0 16px; color: #BDB8AE; font-size: 16px; line-height: 1.75; }
 .cs-b .sa-lead { color: var(--ink); font-size: 18px; }
@@ -554,9 +554,22 @@ a.sl-c:hover { border-color: var(--neon); }
 .cs-b .faq summary { padding: 16px 0; cursor: pointer; font-size: 16px; font-weight: 500; }
 .cs-b .faq details p { margin: 0 0 16px; }
 @media (min-width: 1024px) {
-  .sp-art, .cat-seo { grid-template-columns: minmax(260px, 1fr) 2fr; column-gap: 6vw; align-items: start; }
+  .sp-art, .cat-seo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 6vw; align-items: start; }
   .sa-h, .cat-seo > div:first-child { position: sticky; top: calc(var(--topH) + 30px); }
 }
 
 /* tiêu đề mục: chữ nhấn neon (10/12/2026) */
 .sec-h em { font-style: normal; font-weight: 800; color: var(--neon); }
+
+/* ===== Hero phải: món tách nền bay, bóng xanh neon (11/12/2026: Tuyền chê slide ảnh đơn điệu) ===== */
+.hero-tile.hst { background: none; overflow: visible; isolation: isolate; }
+.hst-num { position: absolute; left: 50%; top: 2%; z-index: 0; transform: translateX(-50%); font: 800 clamp(170px, 46vw, 420px)/.8 var(--fs); font-stretch: 75%; letter-spacing: -.05em; color: #201F1B; pointer-events: none; user-select: none; }
+.hst-light { position: absolute; left: 50%; top: 44%; z-index: 1; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 232, 224, .22) 0, rgba(236, 232, 224, .08) 42%, transparent 70%); pointer-events: none; }
+.hst-floor { position: absolute; left: 50%; bottom: 7%; z-index: 1; width: 78%; height: 15%; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(200, 255, 46, .8) 0, rgba(200, 255, 46, .32) 32%, rgba(200, 255, 46, .08) 55%, transparent 72%); pointer-events: none; }
+.hst-floor::after { content: ""; position: absolute; inset: 30% 12%; border: 1px solid rgba(200, 255, 46, .55); border-radius: 50%; }
+.hst .hs { inset: 0 0 13%; z-index: 2; padding: 6% 8% 0; place-items: end center; visibility: hidden; opacity: 1; transition: none; }
+.hst .hs.on, .hst .hs.out { visibility: visible; }
+.hst .hs img { height: 92%; transform: none; transition: none; transform-origin: 50% 100%; }
+@media (min-width: 1024px) { .hst .hs { padding: 2% 4%; } }
