@@ -257,7 +257,7 @@
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); chk();
   })();
 
-  /* ---------- kệ "Mới lên kệ": tự trôi chậm, vòng lặp liền; rê chuột vào món thì dừng + rọi đèn món đó ---------- */
+  /* ---------- kệ "Mới lên kệ": tự trôi chậm, vòng lặp liền; rê chuột vào món thì dừng + rọi đèn món đó (món khác giữ nguyên) ---------- */
   var ke = $('#rail'), keHold = function () {};
   if (ke && ke.classList.contains('ke') && !RM) (function () {
     var goc = [].slice.call(ke.children);
@@ -285,8 +285,8 @@
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { ke.addEventListener(ev, function () { keHold(4000); }, { passive: true }); });
     ke.addEventListener('focusin', function () { keHold(6000); });
     if (matchMedia('(hover: hover)').matches) [].forEach.call(ke.children, function (o) {
-      o.addEventListener('mouseenter', function () { chuot = o; o.classList.add('soi'); ke.classList.add('ke-soi'); });
-      o.addEventListener('mouseleave', function () { o.classList.remove('soi'); ke.classList.remove('ke-soi'); chuot = null; keHold(600); });
+      o.addEventListener('mouseenter', function () { chuot = o; });
+      o.addEventListener('mouseleave', function () { chuot = null; keHold(600); });
     });
   })();
 
