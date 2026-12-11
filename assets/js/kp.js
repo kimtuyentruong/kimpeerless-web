@@ -533,4 +533,15 @@
   }
 
   renderCart();
+
+  /* trang món: số đếm ảnh khi vuốt ngang (11/12/2026) */
+  (function () {
+    var g = document.getElementById('gal'), d = document.getElementById('gDem');
+    if (!g || !d) return;
+    var b = d.querySelector('b'), t = 0;
+    g.addEventListener('scroll', function () {
+      if (t) return;
+      t = requestAnimationFrame(function () { t = 0; b.textContent = Math.round(g.scrollLeft / Math.max(1, g.clientWidth)) + 1; });
+    }, { passive: true });
+  })();
 })();

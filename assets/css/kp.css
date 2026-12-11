@@ -190,6 +190,25 @@ body.hd .tools { top: 0; }
 .g-i { position: relative; margin: 0; aspect-ratio: 4 / 5; background: radial-gradient(120% 90% at 50% 40%, var(--tile), var(--tile2)); overflow: hidden; }
 .g-i img { width: 100%; height: 100%; object-fit: contain; padding: 10%; }
 .g-i.photo img { object-fit: cover; padding: 0; }
+/* nhiều ảnh (11/12/2026): điện thoại vuốt ngang + số đếm; máy tính ảnh bìa to, còn lại 2 cột */
+.gal-w { position: relative; min-width: 0; }
+.g-dem { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 6px 11px; border-radius: 99px; background: rgba(11, 11, 10, .72); color: var(--ink); font: 500 12px/1 var(--fb); letter-spacing: .08em; pointer-events: none; }
+.g-dem b { color: var(--neon); font-weight: 600; }
+@media (max-width: 1023px) {
+  .gal { grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gal::-webkit-scrollbar { display: none; }
+  .gal .g-i { scroll-snap-align: start; }
+  .gal .g-i img { clip-path: none; }
+}
+@media (min-width: 1024px) {
+  .g-dem { display: none; }
+  .gal.nhieu { grid-template-columns: 1fr 1fr; }
+  .gal.nhieu .g-i:first-child { grid-column: 1 / -1; }
+}
+.sa-f { display: grid; gap: 8px; margin: 6px 0 22px; }
+.sa-f.doi { grid-template-columns: 1fr 1fr; }
+.sa-f figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--tile); }
+.sa-f img { width: 100%; height: 100%; object-fit: cover; }
 .b-in { padding: 26px var(--pad) 40px; display: grid; gap: 18px; }
 .b-h { margin: 0; font: 700 clamp(36px, 5vw, 60px)/1.04 var(--fs); letter-spacing: -.02em; }
 .b-p { margin: 0; font: 400 22px/1 var(--fb); white-space: nowrap; }
