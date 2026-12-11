@@ -607,12 +607,20 @@ a.sl-c:hover { border-color: var(--neon); }
 .ke-o:nth-child(even) .ke-tag { transform: rotate(1.2deg); }
 .ke-more .ke-mt { grid-row: 2; align-self: center; display: grid; justify-items: start; gap: 14px; font: 800 26px/1.05 var(--fs); font-stretch: 75%; text-transform: uppercase; }
 .ke-more .ke-mt svg { width: 30px; height: 30px; color: var(--neon); }
+/* kệ tự trôi (kp.js): tắt hít ô để trôi mượt; rê chuột: món được rọi đèn, món khác tối đi */
+.ke.ke-tu { scroll-snap-type: none; }
+.ke-den::after { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: calc(100% - 7px); background: linear-gradient(rgba(255, 246, 220, .26), rgba(255, 246, 220, .08) 70%, transparent); clip-path: polygon(46% 0, 54% 0, 96% 100%, 4% 100%); opacity: 0; transition: opacity .45s var(--ease); }
+.ke-sp, .ke-tag, .ke-van, .ke-new { transition: transform .5s var(--ease), filter .45s var(--ease); }
 @media (hover: hover) {
   .ke-o:hover .ke-sp { transform: translateY(-8px); }
   .ke-o:hover .ke-den { opacity: 1; }
+  .ke-o:hover .ke-den::after { opacity: 1; }
+  .ke-o:hover .ke-sp img { filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .55)) brightness(1.1); }
   .ke-o:hover .ke-tag { transform: rotate(0deg); }
+  .ke-soi .ke-o:not(.soi) .ke-sp, .ke-soi .ke-o:not(.soi) .ke-tag, .ke-soi .ke-o:not(.soi) .ke-van, .ke-soi .ke-o:not(.soi) .ke-new { filter: brightness(.42) saturate(.7); }
+  .ke-soi .ke-o:not(.soi) .ke-den { opacity: .25; }
 }
 .ke-o:focus-visible { outline: 2px solid var(--neon); outline-offset: -4px; }
 @media (min-width: 640px) { .ke { grid-auto-columns: 38%; } }
 @media (min-width: 1024px) { .ke { grid-auto-columns: calc((100% - 2 * var(--pad)) / 4.3); } }
-@media (prefers-reduced-motion: reduce) { .ke-sp, .ke-tag, .ke-den { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ke-sp, .ke-tag, .ke-den, .ke-den::after, .ke-van, .ke-new { transition: none; } }
