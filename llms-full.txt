@@ -9,14 +9,31 @@
 
 ## Chuyên mục
 
-- [Giày](https://kimpeerless.com/giay/): Boots đế dày, sneakers form riêng, dép đi phố. (14 món)
-- [Áo](https://kimpeerless.com/ao/): Áo khoác da, varsity, áo len: đứng form, mặc là khác. (14 món)
+- [Giày](https://kimpeerless.com/giay/): Boots đế dày, sneakers form riêng, dép đi phố. (17 món)
+- [Áo](https://kimpeerless.com/ao/): Áo khoác da, varsity, áo len: đứng form, mặc là khác. (19 món)
 - [Quần](https://kimpeerless.com/quan/): Quần túi hộp ống rộng, đường may chắc. (1 món)
-- [Túi](https://kimpeerless.com/tui/): Balo, túi đeo vai, túi du lịch: da, khoá kim loại. (11 món)
-- [Phụ kiện](https://kimpeerless.com/phu-kien/): Thắt lưng, case tai nghe: món nhỏ, chi tiết lớn. (2 món)
+- [Túi](https://kimpeerless.com/tui/): Balo, túi đeo vai, túi du lịch: da, khoá kim loại. (14 món)
+- [Phụ kiện](https://kimpeerless.com/phu-kien/): Thắt lưng, case tai nghe: món nhỏ, chi tiết lớn. (8 món)
 
 ## Sản phẩm
 
+- [Áo Khoác Varsity FUNKIRAMA](https://kimpeerless.com/sp/ao-varsity-funkirama/): Áo, 1.800.000đ. Size: S, M, L, XL. Màu: Xanh navy tay đỏ, Xanh navy tay vàng.
+- [Áo Khoác Da Biker Cổ Đứng PIONEER'](https://kimpeerless.com/sp/ao-da-pioneer/): Áo, 2.460.000đ. Size: M, L, XL. Màu: Đen.
+- [Áo Khoác Da N1 Khoá Móc ArguE CulturE](https://kimpeerless.com/sp/ao-da-argue-culture/): Áo, 1.620.000đ. Size: S, M, L, XL. Màu: Đen.
+- [Kính Râm Rock Đính Đinh Tán](https://kimpeerless.com/sp/kinh-rock-dinh-tan/): Phụ kiện, 610.000đ. Size: Freesize. Màu: Xanh neon, Đen, Đen tròng đỏ, Tím.
+- [Dây Chuyền Mặt Mắt Horus Xoay](https://kimpeerless.com/sp/day-chuyen-mat-horus/): Phụ kiện, 830.000đ. Size: 6,4 x 6,6 cm. Màu: Bạc.
+- [Túi Bowling Vân Da Rắn Disney x Marvel](https://kimpeerless.com/sp/tui-bowling-van-ran/): Túi, 1.540.000đ. Size: Free. Màu: Đen vân rắn, Trắng vân rắn.
+- [Áo Khoác Da Vân Trăn ArguE CulturE](https://kimpeerless.com/sp/ao-da-van-tran-argue/): Áo, 1.810.000đ. Size: S, M, L, XL. Màu: Đen, Đỏ, Nâu.
+- [Đồng Hồ Y2K Mặt Vuông Viền Gai](https://kimpeerless.com/sp/dong-ho-y2k-gai/): Phụ kiện, 850.000đ. Size: Freesize. Màu: Số La Mã, Số Ả Rập, Hoạ tiết, FUCK 9-5, CARPE DIEM, IT'S OK, THE WORLD IS YOURS, TIME IS MONEY.
+- [Áo Khoác Da Wash Đinh Tán DETW](https://kimpeerless.com/sp/jacket-da-detw/): Áo, 2.400.000đ. Size: S, M, L. Màu: Đen, Hồng.
+- [Giày Talking Tom Đế Bánh Mì Dây Bản To](https://kimpeerless.com/sp/sneakers-tom-den-do/): Giày, 1.070.000đ. Size: 36, 37, 38, 39, 40, 41, 42, 43, 44. Màu: Đen đỏ, Đỏ, Đen graffiti, Đỏ graffiti sao, Đen hồng, Kem graffiti, Trắng xanh, Trắng tím.
+- [Túi Boston Dây Xích NESBIT](https://kimpeerless.com/sp/bag-boston-nesbit/): Túi, 1.300.000đ. Size: Free. Màu: Đen.
+- [Thắt Lưng Khoá Sao Chữ Thập BELIEFYAO](https://kimpeerless.com/sp/that-lung-sao-beliefyao/): Phụ kiện, 510.000đ. Size: 105 cm. Màu: Đen.
+- [Giày Talking Tom Graffiti Xoa Bẩn](https://kimpeerless.com/sp/sneakers-tom-graffiti/): Giày, 1.070.000đ. Size: 36, 37, 38, 39, 40, 41, 42, 43, 44. Màu: Đỏ graffiti sao, Đen graffiti, Kem graffiti.
+- [Thắt Lưng Khoá Thú Ba Đầu](https://kimpeerless.com/sp/that-lung-tam-thu/): Phụ kiện, 530.000đ. Size: 110 cm. Màu: Đen.
+- [Túi Du Lịch Vân Rắn STK](https://kimpeerless.com/sp/bag-du-lich-van-ran-stk/): Túi, 1.460.000đ. Size: 45 x 22 x 26 cm. Màu: Trắng, Đen.
+- [Giày Talking Tom Racing](https://kimpeerless.com/sp/sneakers-tom-racing/): Giày, 770.000đ. Size: 36, 37, 38, 39, 40, 41, 42, 43, 44. Màu: Đen đỏ, Đen, Đen xám, Xám, Trắng đỏ, Đen xanh, Trắng xám, Trắng xanh, Trắng tím, Trắng vàng, Trắng đen.
+- [Thắt Lưng Khoá Trăng Khuyết BELIEFYAO](https://kimpeerless.com/sp/belt-trang-khuyet-beliefyao/): Phụ kiện, 350.000đ. Size: 105 cm. Màu: Đen, Trắng, Hồng, Nâu.
 - [Giày MPSK Độn Đế 7cm](https://kimpeerless.com/sp/giay-mpsk/): Giày, 1.040.000đ. Size: 36, 37, 38, 39, 40, 41, 42, 43, 44. Màu: Trắng.
 - [Set Denim Vẽ Tay STARTEXCEEDEND](https://kimpeerless.com/sp/ao-denim-ve-tay-startexceedend/): Áo, giá hỏi qua Zalo. Size: S, M, L, XL. Màu: Như ảnh.
 - [Áo Blazer Printing](https://kimpeerless.com/sp/ao-blazer-printing/): Áo, 1.550.000đ. Size: M, L, XL. Màu: Chọn qua Zalo.
@@ -61,6 +78,195 @@
 - [Case AirPods Trái Tim](https://kimpeerless.com/sp/case-airpods/): Phụ kiện, giá hỏi qua Zalo. Size: AirPods Pro / Pro 2, AirPods 3, AirPods 4. Màu: Như ảnh.
 
 ## Chi tiết từng món
+
+### Áo Khoác Varsity FUNKIRAMA
+
+https://kimpeerless.com/sp/ao-varsity-funkirama/
+
+Áo Khoác Varsity FUNKIRAMA thân xanh navy, tay đỏ hoặc tay vàng. Áo form rộng, thêu chữ và gắn patch, nam nữ đều mặc được. Có bản thường 1.800.000đ và bản lót bông 1.900.000đ cho ngày lạnh.
+
+Phối đồ: Mặc như ảnh người mẫu: áo varsity mở khoá, bên trong áo thun đen, quần ống rộng màu đỏ để ăn với màu tay áo. Tay vàng dễ đi cùng quần jeans xanh.
+
+- Áo varsity FUNKIRAMA có mấy bản? Hai bản: bản thường 1.800.000đ và bản lót bông 1.900.000đ. Muốn bản lót bông thì ghi trong ghi chú đơn hoặc nhắn Zalo.
+- Áo có những màu nào? Thân xanh navy, tay đỏ hoặc tay vàng.
+- Chọn size áo varsity thế nào? Có size S, M, L, XL, form rộng. Shop gốc không có bảng size chi tiết. Nhắn Zalo chiều cao, cân nặng và dáng mặc muốn có, shop tư vấn size trước khi đặt.
+
+### Áo Khoác Da Biker Cổ Đứng PIONEER'
+
+https://kimpeerless.com/sp/ao-da-pioneer/
+
+Áo Khoác Da Biker Cổ Đứng PIONEER' màu đen, có lót bông. Áo dáng ngắn, cổ đứng, khoá kéo giữa, phần thân phối lưới tạo điểm nhấn. Size M, L, XL.
+
+Phối đồ: Dáng ngắn nên hợp quần ống rộng hoặc quần cargo cạp cao. Mặc cùng áo thun hay hoodie tối màu cho tổng thể biker gọn gàng.
+
+- Áo da PIONEER có lót không? Có, áo có lót bông, mặc được khi trời se lạnh.
+- Chọn size áo da PIONEER' thế nào? Có size M, L, XL. Shop gốc không có bảng size chi tiết. Nhắn Zalo chiều cao, cân nặng và dáng mặc muốn có, shop tư vấn size trước khi đặt.
+
+### Áo Khoác Da N1 Khoá Móc ArguE CulturE
+
+https://kimpeerless.com/sp/ao-da-argue-culture/
+
+Áo Khoác Da N1 Khoá Móc ArguE CulturE màu đen, chất da dày, kiểu giả 2 lớp. Phía trước dùng khoá móc kim loại thay khuy, cổ đứng 2 lớp. Size S, M, L, XL.
+
+Phối đồ: Áo dáng ngắn, phồng nhẹ, hợp quần ống rộng đen hoặc jeans đậm. Khoá móc kim loại đã là điểm nhấn nên bên trong chỉ cần áo thun trơn.
+
+- Áo da N1 ArguE CulturE có gì đặc biệt? Áo giả 2 lớp, cổ đứng 2 lớp và hàng khoá móc kim loại phía trước.
+- Chọn size áo da N1 thế nào? Có size S, M, L, XL. Shop gốc không có bảng size chi tiết. Nhắn Zalo chiều cao, cân nặng và dáng mặc muốn có, shop tư vấn size trước khi đặt.
+
+### Kính Râm Rock Đính Đinh Tán
+
+https://kimpeerless.com/sp/kinh-rock-dinh-tan/
+
+Kính Râm Rock Đính Đinh Tán có gọng dị hình phủ đinh tán kim loại, phong cách punk. Tròng chống UV400. Có 4 màu: xanh neon, đen, đen tròng đỏ, tím.
+
+Phối đồ: Màu xanh neon làm điểm nhấn cho bộ đồ đen. Bản đen hoặc đen tròng đỏ hợp áo da, áo thun band và trang sức bạc.
+
+- Kính rock đinh tán có chống tia UV không? Có, tròng kính chống UV400.
+- Kính có mấy màu? Có 4 màu: xanh neon, đen, đen tròng đỏ, tím. Kính freesize.
+
+### Dây Chuyền Mặt Mắt Horus Xoay
+
+https://kimpeerless.com/sp/day-chuyen-mat-horus/
+
+Dây Chuyền Mặt Mắt Horus Xoay làm bằng đồng đính đá zircon, màu bạc, phong cách hip-hop. Con mắt giữa mặt dây xoay được. Mặt dây 6,4 x 6,6 cm, bán riêng mặt hoặc kèm dây xoắn, dây tennis, dây vỏ sò.
+
+Phối đồ: Mặt dây to nên đeo ngoài áo thun trơn hoặc hoodie để thấy rõ chi tiết. Kèm dây tennis cho kiểu lấp lánh, dây xoắn cho kiểu gọn hơn.
+
+- Giá 830.000đ đã gồm dây chưa? Chưa, 830.000đ là mặt dây. Mặt + dây xoắn 60cm 930.000đ; mặt + dây tennis từ 1.340.000đ (45cm) đến 1.470.000đ (60cm); mặt + dây vỏ sò 50cm 1.470.000đ.
+- Mặt dây chuyền Horus to bao nhiêu? Mặt dây 6,4 x 6,6 cm, đồng đính đá zircon, con mắt ở giữa xoay được.
+
+### Túi Bowling Vân Da Rắn Disney x Marvel
+
+https://kimpeerless.com/sp/tui-bowling-van-ran/
+
+Túi Bowling Vân Da Rắn Disney x Marvel có màu đen hoặc trắng, kèm móc khoá Spider-Man. Túi dáng bowling dung tích lớn, xách tay hoặc đeo chéo, nam nữ đều dùng được.
+
+Phối đồ: Bản đen hợp đồ streetwear tối màu, bản trắng làm điểm nhấn cho bộ đồ đen. Móc Spider-Man treo ngoài túi thêm chút vui mắt.
+
+- Túi bowling vân rắn có quà tặng không? Có, túi tặng kèm móc khoá Spider-Man.
+- Túi đeo kiểu nào? Xách tay hoặc đeo chéo bằng dây đeo đi kèm. Kích thước chi tiết: nhắn Zalo để shop gửi.
+
+### Áo Khoác Da Vân Trăn ArguE CulturE
+
+https://kimpeerless.com/sp/ao-da-van-tran-argue/
+
+Áo Khoác Da Vân Trăn ArguE CulturE có 3 màu đen, đỏ, nâu. Áo dáng ngắn, vai rộng, cổ đứng, đính đá ở cổ và vai. Size S, M, L, XL.
+
+Phối đồ: Mặc như ảnh người mẫu: áo đen cài kín cổ, quần ống rộng đen, kính râm. Bản đỏ hoặc nâu đứng riêng làm điểm nhấn, phần còn lại để màu trơn.
+
+- Áo da vân trăn có mấy màu? Có 3 màu: đen, đỏ, nâu.
+- Chọn size áo da vân trăn thế nào? Có size S, M, L, XL, dáng ngắn vai rộng. Shop gốc không có bảng size chi tiết. Nhắn Zalo chiều cao, cân nặng và dáng mặc muốn có, shop tư vấn size trước khi đặt.
+
+### Đồng Hồ Y2K Mặt Vuông Viền Gai
+
+https://kimpeerless.com/sp/dong-ho-y2k-gai/
+
+Đồng Hồ Y2K Mặt Vuông Viền Gai màu bạc, viền gai nhọn dị hình, phong cách hip-hop. Dây kim loại chỉnh được. Có 8 mẫu mặt: số La Mã, số Ả Rập, hoạ tiết và các mặt chữ như CARPE DIEM, TIME IS MONEY.
+
+Phối đồ: Đeo cùng nhẫn, vòng bạc cho tông kim loại đồng bộ. Viền gai đã nổi nên hợp áo thun trơn, áo sơ mi đen.
+
+- Đồng hồ viền gai có mấy mẫu mặt? Có 8 mẫu: số La Mã, số Ả Rập, hoạ tiết, FUCK 9-5, CARPE DIEM, IT'S OK, THE WORLD IS YOURS, TIME IS MONEY.
+- Dây đồng hồ có vừa tay nhỏ không? Dây kim loại chỉnh được độ dài, freesize. Cổ tay quá nhỏ: nhắn Zalo để shop kiểm tra.
+
+### Áo Khoác Da Wash Đinh Tán DETW
+
+https://kimpeerless.com/sp/jacket-da-detw/
+
+Áo Khoác Da Wash Đinh Tán DETW có màu đen và hồng, da wash xoa màu thủ công nên mỗi áo loang màu hơi khác nhau. Áo dáng ngắn, cổ đứng, đính đinh tán, phong cách vintage punk, nam nữ đều mặc được.
+
+Phối đồ: Dáng ngắn ôm vừa, hợp quần ống loe hoặc quần ống rộng cạp cao. Bản đen wash nâu đi cùng boots và thắt lưng khoá bạc.
+
+- Áo da DETW có gì khác áo da thường? Da được wash và xoa màu thủ công nên có hiệu ứng loang cũ, thêm đinh tán trên thân.
+- Chọn size áo da DETW thế nào? Chọn theo cân nặng: S 40 - 55kg, M 55 - 65kg, L 65 - 75kg (bảng shop gốc). Nằm giữa hai size: nhắn Zalo để shop tư vấn.
+
+### Giày Talking Tom Đế Bánh Mì Dây Bản To
+
+https://kimpeerless.com/sp/sneakers-tom-den-do/
+
+Giày Talking Tom Đế Bánh Mì Dây Bản To chính hãng, đế dày, dây buộc bản to, nam nữ đều mang được. Có 8 màu, từ đen đỏ, đỏ đến các bản graffiti. Size 36 đến 44.
+
+Phối đồ: Dây bản to và đế dày hợp quần ống rộng, lai quần chạm nhẹ lên giày. Bản đen đỏ dễ đi cùng đồ đen, bản kem graffiti hợp jeans sáng màu.
+
+- Giày Talking Tom đế bánh mì có mấy màu? Có 8 màu: đen đỏ, đỏ, đen graffiti, đỏ graffiti sao, đen hồng, kem graffiti, trắng xanh, trắng tím.
+- Chọn size giày Talking Tom thế nào? Đo từ gót đến đầu ngón chân dài nhất rồi đối chiếu: 23 cm size 36, 24 cm size 38, 25 cm size 40, 26 cm size 42, 27 cm size 44 (mỗi size cách 0,5 cm). Chân nằm giữa hai size, nhắn Zalo để shop tư vấn.
+
+### Túi Boston Dây Xích NESBIT
+
+https://kimpeerless.com/sp/bag-boston-nesbit/
+
+Túi Boston Dây Xích NESBIT màu đen, da dập vân cá sấu, có xích trang trí cùng màu đen. Túi xách tay, đeo vai hoặc đeo chéo.
+
+Phối đồ: Túi đen toàn bộ nên hợp mọi bộ đồ tối màu. Đeo chéo với áo khoác da hoặc xách tay cùng sơ mi, quần âu cho kiểu gọn hơn.
+
+- Túi NESBIT đeo được những kiểu nào? Xách tay, đeo vai hoặc đeo chéo.
+- Túi NESBIT làm bằng chất liệu gì? Da dập vân cá sấu, xích trang trí màu đen. Kích thước chi tiết: nhắn Zalo để shop gửi.
+
+### Thắt Lưng Khoá Sao Chữ Thập BELIEFYAO
+
+https://kimpeerless.com/sp/that-lung-sao-beliefyao/
+
+Thắt Lưng Khoá Sao Chữ Thập BELIEFYAO dây da PU màu đen, khoá hợp kim màu bạc hình ngôi sao chữ thập. Dài 105cm tính cả khoá, bản 3,5cm. Nam nữ đều đeo được.
+
+Phối đồ: Hợp jeans, quần cargo, quần ống rộng. Khoá bạc to nên để áo sơ vin hoặc áo ngắn cho thấy khoá.
+
+- Thắt lưng BELIEFYAO hợp vòng eo bao nhiêu? Dài 105cm tính cả khoá, hợp vòng eo 63 - 90cm (cân nặng khoảng 45 - 75kg). Đo vòng eo chỗ thường đeo thắt lưng rồi đối chiếu.
+- Thắt lưng làm bằng gì? Dây da PU, khoá hợp kim màu bạc, bản 3,5cm.
+
+### Giày Talking Tom Graffiti Xoa Bẩn
+
+https://kimpeerless.com/sp/sneakers-tom-graffiti/
+
+Giày Talking Tom Graffiti Xoa Bẩn có hiệu ứng xoa bẩn kiểu vintage, hoạ tiết graffiti, đế dày, nam nữ đều mang được. Có 3 màu: đỏ graffiti sao, đen graffiti, kem graffiti. Size 36 đến 44.
+
+Phối đồ: Vẻ cũ có chủ ý nên hợp jeans bạc màu, quần ống rộng. Bản kem graffiti đi cùng đồ sáng, bản đen graffiti đi cùng đồ tối.
+
+- Giày xoa bẩn có phải hàng cũ không? Không, đây là giày mới, hiệu ứng xoa bẩn làm sẵn để tạo vẻ vintage.
+- Chọn size giày Talking Tom graffiti thế nào? Đo từ gót đến đầu ngón chân dài nhất rồi đối chiếu: 23 cm size 36, 24 cm size 38, 25 cm size 40, 26 cm size 42, 27 cm size 44 (mỗi size cách 0,5 cm). Chân nằm giữa hai size, nhắn Zalo để shop tư vấn.
+
+### Thắt Lưng Khoá Thú Ba Đầu
+
+https://kimpeerless.com/sp/that-lung-tam-thu/
+
+Thắt Lưng Khoá Thú Ba Đầu dây đen dập vân cá sấu, khoá kim loại màu bạc xám hình thú ba đầu, phong cách subculture. Dài 110cm, bản 3,8cm.
+
+Phối đồ: Khoá to và dị nên là điểm nhấn chính: đeo với quần đen, áo sơ vin hoặc áo ngắn. Hợp boots và áo da.
+
+- Thắt lưng khoá thú dài bao nhiêu? Dài 110cm, bản 3,8cm. Cần cắt ngắn hay hỏi vòng eo: nhắn Zalo để shop tư vấn.
+- Khoá thắt lưng màu gì? Khoá kim loại màu bạc xám, dây màu đen dập vân cá sấu.
+
+### Túi Du Lịch Vân Rắn STK
+
+https://kimpeerless.com/sp/bag-du-lich-van-ran-stk/
+
+Túi Du Lịch Vân Rắn STK làm bằng da PU dập nổi vân rắn, lót vải polyester, có màu trắng và đen. Túi 45 x 22 x 26 cm, bên trong có ngăn khoá kéo và ngăn đựng thẻ, kèm thẻ tên và dây đeo. Hợp đi chơi xa, đi tập.
+
+Phối đồ: Bản trắng nổi bật khi đi cùng đồ đen như ảnh người mẫu. Xách tay hoặc đeo vai với hoodie, quần jogger cho ngày đi tập.
+
+- Túi du lịch STK to bao nhiêu? Kích thước 45 x 22 x 26 cm, đựng được đồ cho chuyến đi ngắn hoặc đồ tập.
+- Túi STK làm bằng gì? Da PU dập nổi vân rắn, lót vải polyester. Bên trong có ngăn khoá kéo và ngăn đựng thẻ.
+
+### Giày Talking Tom Racing
+
+https://kimpeerless.com/sp/sneakers-tom-racing/
+
+Giày Talking Tom Racing chính hãng, phong cách đua xe retro, nhẹ chân, buộc dây, nam nữ đều mang được. Thân da tổng hợp, lót lưới thoáng, đế PVC dày 2cm. Có 11 màu, size 36 đến 44.
+
+Phối đồ: Dáng thấp gọn nên hợp quần ống đứng, quần short hay jeans xắn gấu. Bản đen đỏ đi cùng áo khoác racing hoặc áo thun đen.
+
+- Giày Talking Tom Racing làm bằng chất liệu gì? Thân da tổng hợp, lót lưới thoáng, đế PVC dày 2cm.
+- Giày có những màu nào? Có 11 màu: đen đỏ, đen, đen xám, xám, trắng đỏ, đen xanh, trắng xám, trắng xanh, trắng tím, trắng vàng, trắng đen.
+- Chọn size giày Talking Tom Racing thế nào? Đo từ gót đến đầu ngón chân dài nhất rồi đối chiếu: 23 cm size 36, 24 cm size 38, 25 cm size 40, 26 cm size 42, 27 cm size 44 (mỗi size cách 0,5 cm). Chân nằm giữa hai size, nhắn Zalo để shop tư vấn.
+
+### Thắt Lưng Khoá Trăng Khuyết BELIEFYAO
+
+https://kimpeerless.com/sp/belt-trang-khuyet-beliefyao/
+
+Thắt Lưng Khoá Trăng Khuyết BELIEFYAO có khoá kim loại bạc hình trăng khuyết, dài 105cm. Có 4 màu dây: đen, trắng, hồng, nâu. Nam nữ đều đeo được.
+
+Phối đồ: Dây trắng hoặc hồng làm điểm nhấn trên quần jeans, quần đen. Dây đen, nâu dễ phối hằng ngày.
+
+- Thắt lưng trăng khuyết có mấy màu? Có 4 màu dây: đen, trắng, hồng, nâu, khoá bạc.
+- Thắt lưng dài bao nhiêu? Dài 105cm. Hỏi vòng eo phù hợp: nhắn Zalo để shop tư vấn.
 
 ### Giày MPSK Độn Đế 7cm
 
